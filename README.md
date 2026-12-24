@@ -4,10 +4,11 @@ A cute, teddy-bear-themed digital invitation and RSVP page for a birthday or bab
 
 ## App
 
-- **Invitation page:** [Open the RSVP invitation HTML](./baby-shower-invitation-teddy-rsvp-connected.html)
+- **Hosted invitation:** [Open the RSVP invitation on GitHub Pages](https://darknight1028.github.io/birthday-RSVP-Card/baby-shower-invitation-teddy-rsvp-connected.html)
+- **Invitation HTML file:** [View the HTML source](./baby-shower-invitation-teddy-rsvp-connected.html)
 - **Source repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
 
-> The invitation is currently stored as an HTML file in this repository. A public GitHub Pages website URL is not listed here because a live deployment URL has not yet been verified.
+> The hosted link works once GitHub Pages is enabled for this repository and the `main` branch is selected as the publishing source. GitHub Pages may take a few minutes to publish changes.
 
 ## Features
 
