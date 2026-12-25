@@ -4,8 +4,8 @@ A digital invitation for Zafran's first birthday celebration, with separate RSVP
 
 ## Open the invitation
 
-- **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran-1st-birthday.html)
-- **HTML source:** [zafran-1st-birthday.html](./zafran-1st-birthday.html)
+- **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran-1st-birthday%20%281%29.html)
+- **HTML source:** [zafran-1st-birthday (1).html](./zafran-1st-birthday%20%281%29.html)
 - **GitHub repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
 
 ## Features
@@ -17,7 +17,7 @@ A digital invitation for Zafran's first birthday celebration, with separate RSVP
 
 ## Google Sheets data routing
 
-RSVPs and birthday wishes are stored in **separate tabs** in the connected Google spreadsheet. They should not be mixed in one tab.
+RSVPs and birthday wishes are stored in **separate tabs** in the connected Google spreadsheet.
 
 ### RSVP tab
 
@@ -42,29 +42,27 @@ A birthday wish is routed to the **Wishes** tab, while an attendance response is
 
 1. Open the Google Apps Script project connected to the spreadsheet.
 2. Save the latest script containing the separate RSVP and wishes handlers.
-3. Select and run `setupSheets()` once to create or initialize the `RSVP` and `Wishes` tabs and their headers. Authorize the script if prompted.
+3. Run `setupSheets()` once to create or initialize the `RSVP` and `Wishes` tabs.
 4. Open **Deploy → Manage deployments**.
 5. Edit the Web App deployment, select **New version**, and deploy it.
-6. Test one RSVP and one birthday wish. Confirm each appears in its correct tab.
-
-If an older test wish was previously saved in the RSVP tab, it will not be moved automatically; remove that test row manually after confirming the new routing works.
+6. Test one RSVP and one birthday wish, then confirm each appears in its correct tab.
 
 ## Project files
 
 | File | Description |
 | --- | --- |
-| `zafran-1st-birthday.html` | Zafran's birthday invitation, RSVP, and wishes page |
+| `zafran-1st-birthday (1).html` | Zafran's birthday invitation, RSVP, and wishes page |
 | `README.md` | Project overview, data routing, and setup instructions |
 
 ## Run locally
 
-1. Open or download `zafran-1st-birthday.html`.
-2. Open the file in a modern web browser.
+1. Download `zafran-1st-birthday (1).html`.
+2. Open it in a modern web browser.
 3. Submit a test RSVP or birthday wish and check the corresponding Google Sheets tab.
 
 ## Notes
 
-- The GitHub Pages link requires GitHub Pages to be enabled for the repository.
-- After committing changes, allow GitHub Pages a few minutes to publish them. If the page looks unchanged, refresh the browser or try a hard refresh.
+- GitHub Pages must be enabled for the repository.
+- After committing changes, allow GitHub Pages a few minutes to publish them. Refresh the browser if the page looks unchanged.
 - The RSVP and wishes forms depend on the Google Apps Script web app being deployed and authorized correctly.
 - Do not publish private spreadsheet credentials or other sensitive configuration in this repository.
