@@ -2,10 +2,12 @@
 
 A digital invitation for Zafran's first birthday celebration, with separate RSVP and birthday-wish submissions.
 
-## Open the invitation
+## Open the pages
 
 - **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran.html)
-- **HTML source:** [zafran.html](./zafran.html)
+- **Admin dashboard:** [Open the RSVP Admin Dashboard](https://darknight1028.github.io/birthday-RSVP-Card/admin.html)
+- **Invitation HTML source:** [zafran.html](./zafran.html)
+- **Admin HTML source:** [admin.html](./admin.html)
 - **GitHub repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
 
 ## Features
@@ -52,6 +54,7 @@ A birthday wish is routed to the **Wishes** tab, while an attendance response is
 | File | Description |
 | --- | --- |
 | `zafran.html` | Zafran's birthday invitation, RSVP, and wishes page |
+| `admin.html` | Admin dashboard for managing guest submissions |
 | `README.md` | Project overview, data routing, and setup instructions |
 
 ## Run locally
