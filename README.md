@@ -1,48 +1,35 @@
-# Birthday RSVP Card
+# Zafran's 1st Birthday Invitation
 
-A cute, teddy-bear-themed digital invitation and RSVP page for a birthday or baby-shower celebration. Guests can view the invitation, enter their details, and submit their attendance response.
+A digital invitation for Zafran's first birthday celebration, with an online RSVP form and birthday-wish submissions.
 
-## App
+## Open the invitation
 
-- **Hosted invitation:** [Open the RSVP invitation on GitHub Pages](https://darknight1028.github.io/birthday-RSVP-Card/baby-shower-invitation-teddy-rsvp-connected.html)
-- **Invitation HTML file:** [View the HTML source](./baby-shower-invitation-teddy-rsvp-connected.html)
-- **Source repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
-
-> The hosted link works once GitHub Pages is enabled for this repository and the `main` branch is selected as the publishing source. GitHub Pages may take a few minutes to publish changes.
+- **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran-1st-birthday.html)
+- **HTML source:** [zafran-1st-birthday.html](./zafran-1st-birthday.html)
+- **GitHub repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
 
 ## Features
 
-- Teddy-bear-inspired invitation design.
-- RSVP form for guest name, attendance status, and phone number.
-- Google Apps Script integration intended to save submissions to Google Sheets.
-- Optional WhatsApp message handoff for RSVP details.
-
-## RSVP data
-
-The connected Google Apps Script is configured to write RSVP submissions to a Google Sheet with these columns:
-
-| Column | Description |
-| --- | --- |
-| Timestamp | Date and time the RSVP is received |
-| Guest Name | Guest's name |
-| RSVP Status | Attendance response |
-| Phone Number | Guest's contact number |
+- Digital first-birthday invitation.
+- RSVP form for guest name, attendance, and phone number.
+- Birthday-wish submission section.
+- Google Apps Script integration for saving submissions to Google Sheets.
 
 ## Project files
 
 | File | Description |
 | --- | --- |
-| `baby-shower-invitation-teddy-rsvp-connected.html` | Main invitation and RSVP page |
-| `README.md` | Project overview and usage notes |
+| `zafran-1st-birthday.html` | Zafran's birthday invitation and RSVP page |
+| `README.md` | Project overview and links |
 
 ## Run locally
 
-1. Download the HTML file from this repository.
-2. Open it in a modern web browser.
-3. Submit a test RSVP and check the connected Google Sheet.
+1. Open or download `zafran-1st-birthday.html`.
+2. Open the file in a modern web browser.
+3. Submit a test RSVP or birthday wish and check the connected Google Sheet.
 
 ## Notes
 
-- The Google Apps Script web app must be deployed and authorized for the form integration to work.
-- Keep the Apps Script endpoint and spreadsheet details out of public documentation where possible.
-- The WhatsApp handoff requires a valid WhatsApp phone number in the page configuration.
+- The GitHub Pages link requires GitHub Pages to be enabled for the repository.
+- After committing changes, allow GitHub Pages a few minutes to publish them. If the page looks unchanged, refresh the browser or try a hard refresh.
+- The RSVP and wishes forms depend on the Google Apps Script web app being deployed and authorized correctly.
