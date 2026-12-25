@@ -4,8 +4,8 @@ A digital invitation for Zafran's first birthday celebration, with separate RSVP
 
 ## Open the invitation
 
-- **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran-1st-birthday%20%281%29.html)
-- **HTML source:** [zafran-1st-birthday (1).html](./zafran-1st-birthday%20%281%29.html)
+- **Live invitation:** [View Zafran's 1st Birthday Invitation](https://darknight1028.github.io/birthday-RSVP-Card/zafran.html)
+- **HTML source:** [zafran.html](./zafran.html)
 - **GitHub repository:** [DARKNIGHT1028/birthday-RSVP-Card](https://github.com/DARKNIGHT1028/birthday-RSVP-Card)
 
 ## Features
@@ -51,12 +51,12 @@ A birthday wish is routed to the **Wishes** tab, while an attendance response is
 
 | File | Description |
 | --- | --- |
-| `zafran-1st-birthday (1).html` | Zafran's birthday invitation, RSVP, and wishes page |
+| `zafran.html` | Zafran's birthday invitation, RSVP, and wishes page |
 | `README.md` | Project overview, data routing, and setup instructions |
 
 ## Run locally
 
-1. Download `zafran-1st-birthday (1).html`.
+1. Download `zafran.html`.
 2. Open it in a modern web browser.
 3. Submit a test RSVP or birthday wish and check the corresponding Google Sheets tab.
 
