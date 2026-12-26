@@ -263,7 +263,7 @@ $("open").onclick=$("env").onclick=()=>{
 function tick(){const s=Math.max(0,Math.floor((d-Date.now())/1000));
  $("count").innerHTML=[[s/86400,"Days"],[s/3600%24,"Hours"],[s/60%60,"Minutes"],[s%60,"Seconds"]].map(([n,l])=>`<div><b>${String(Math.floor(n)).padStart(2,"0")}</b><span>${l}</span></div>`).join("")}
 tick();setInterval(tick,1000);
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxSZFBMNBBwbVdcLJ6Lm1bIYLAN9RcRRVSx9OnNxeBIGpJNK4w-fYwQCFNKGvOwOUvfHg/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxwRlDDRNNDOiu_aHnf6unk-gUqV_eAyiL3rdtrOZNtAB8eZQJK0H_p_zva5kT-fAU5HQ/exec";
 
 // pax is hidden only for guests who can't come
 const showPax = yes => { $("paxbox").hidden = !yes; $("pax").disabled = !yes; };
