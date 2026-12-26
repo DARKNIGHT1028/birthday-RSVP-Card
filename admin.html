@@ -263,7 +263,7 @@ function sync(){
  $("csv").disabled=$("pdf").disabled=busy||!data.length;
 }
 function show(guests){
- data=guests.map((g,i)=>[i+1,g.name,g.reply,g.pax??"",g.phone,g.sent].map(String));
+ data=guests.map((g,i)=>{const row=[i+1,g.name,g.reply,g.pax??"",g.phone,g.sent].map(String);row.sheetRow=Number(g.row);return row;});
  $("rows").replaceChildren();
  if(!guests.length){const tr=$("rows").insertRow(),td=tr.insertCell();td.colSpan=8;td.className="empty";td.textContent="No RSVP responses yet. New guest replies will appear here.";}
  data.forEach((r,i)=>{
@@ -295,7 +295,7 @@ async function remove(list){
  try{
   // small batches keep the web address short enough for Apps Script
   for(let i=0;i<list.length;i+=5){
-   const j=await api({admin:1,key,action:"delete",rows:JSON.stringify(list.slice(i,i+5).map(r=>[r[1],r[2],r[4],r[5]]))});
+   const j=await api({admin:1,key,deleteRows:JSON.stringify(list.slice(i,i+5).map(r=>r.sheetRow))});
    if(typeof j.deleted!=="number"){problem=j.error||"Your live Apps Script is an old version. Redeploy the latest Code.gs.";break}
    done+=j.deleted}
  }catch(e){problem="Connection problem."}
