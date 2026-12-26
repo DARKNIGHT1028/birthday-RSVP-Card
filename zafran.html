@@ -179,11 +179,11 @@ body{animation:drift 40s linear infinite}
 <h2>Wishes</h2><p class="heart">♥</p>
 <p class="wmsg"><span class="crayon">Leave a sweet message for Zafran.</span></p><button type="button" id="openWish" aria-controls="wish" aria-expanded="false">Send a wish</button>
  <form id="wish" hidden>
-  <label>Your name<input type="text" id="wname" required maxlength="80"></label>
-  <label>Your wish<textarea id="wtext" rows="4" required maxlength="500" placeholder="Write your wish here"></textarea></label>
   <p>Wishes from friends</p>
   <p id="whead"><b>Name</b><b>Wish</b></p>
   <div id="wlist" tabindex="0" aria-live="polite"><p class="none">No wishes to show yet.</p></div>
+  <label>Your name<input type="text" id="wname" required maxlength="80"></label>
+  <label>Your wish<textarea id="wtext" rows="4" required maxlength="500" placeholder="Write your wish here"></textarea></label>
   <button id="wsend">Send wish</button>
   <button type="button" id="closeWish">Close</button>
   <p id="wdone" role="status"></p>
@@ -349,14 +349,12 @@ $("wish").onsubmit=async e=>{
  }catch(err){$("wdone").textContent="Your wish could not be sent. Please try again."}
  btn.disabled=false};
 // Wish list: shows 5 wishes, scroll for the rest
-function fitWishes(){
- const b=$("wlist"),c=b.querySelectorAll("div");b.style.maxHeight="";
- if(c.length>5)b.style.maxHeight=c[4].offsetTop+c[4].offsetHeight-c[0].offsetTop+"px"}
+function fitWishes(){const b=$("wlist");b.scrollTop=b.scrollHeight}
 function addWish(name,text,when=Date.now()){
  const b=$("wlist"),c=document.createElement("div"),n=document.createElement("b");
  b.querySelector(".none")?.remove();n.textContent=name;const m=document.createElement("span");m.textContent=text;c.append(n,m);
  c.dataset.i=([...String(name).trim()][0]||"♥").toUpperCase();
- const t=new Date(when);if(!isNaN(t)){const q=document.createElement("small");q.textContent=t.getDate()+"/"+(t.getMonth()+1)+"/"+t.getFullYear();c.append(q)}b.prepend(c);fitWishes()}
+ const t=new Date(when);if(!isNaN(t)){const q=document.createElement("small");q.textContent=t.getDate()+"/"+(t.getMonth()+1)+", "+String(t.getHours()).padStart(2,"0")+":"+String(t.getMinutes()).padStart(2,"0");c.append(q)}b.append(c);fitWishes()}
 // Needs doGet in the Google Apps Script; rows arrive oldest first
 fetch(GOOGLE_SCRIPT_URL+"?wishes=1").then(r=>r.json()).then(j=>(j.wishes||[]).forEach(w=>addWish(w.name,w.wish,w.timestamp))).catch(()=>{});
 // Open and close the wishes form
@@ -525,16 +523,17 @@ apply();
 })();
 </script>
 <style>
-/* wishes shown as a comment chat */
+/* wishes shown as a WhatsApp-style chat */
 #wish #whead{display:none}
-#wish #wlist{background:#eef2ff;border:2px solid #dbe3f5;border-radius:20px;padding:14px 12px 2px}
-#wish #wlist>div{display:block;position:relative;background:none;border:0;border-radius:0;margin:0;padding:0 0 12px 50px}
-#wish #wlist>div::before{content:attr(data-i);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f28b82;color:#fff;font-size:1.15rem;border:2px solid #fff;box-shadow:0 3px 8px #6478be33}
-#wish #wlist>div:nth-of-type(4n+2)::before{background:#9a72c4}
-#wish #wlist>div:nth-of-type(4n+3)::before{background:#4fa58a}
-#wish #wlist>div:nth-of-type(4n)::before{background:#5b83d6}
-#wish #wlist b{display:block;width:fit-content;max-width:100%;border:0;padding:9px 14px 0;background:#fff;border-radius:4px 18px 0 0;color:#c92a66;font-weight:700}
-#wish #wlist span{display:block;width:fit-content;max-width:100%;min-width:9em;padding:2px 14px 10px;background:#fff;border-radius:0 18px 18px 18px;box-shadow:0 4px 10px #6478be1f;white-space:pre-wrap}
-#wish #wlist small{display:block;padding:3px 6px 0;font-size:.75rem;opacity:.65}
+#wish #wlist{max-height:min(380px,55vh);overflow-y:auto;background:#efe7de;border:2px solid #e2d8cc;border-radius:18px;padding:12px 10px 4px;margin-bottom:14px}
+#wish #wlist>div{display:block;position:relative;width:fit-content;max-width:calc(100% - 52px);min-width:9em;margin:0 0 10px 42px;padding:6px 10px 4px;background:#fff;border:0;border-radius:0 12px 12px 12px;box-shadow:0 1px 2px #0002}
+#wish #wlist>div::after{content:"";position:absolute;top:0;right:100%;border-top:10px solid #fff;border-left:9px solid transparent}
+#wish #wlist>div::before{content:attr(data-i);position:absolute;left:-42px;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#c92a66;color:#fff;font-size:.95rem}
+#wish #wlist b{display:block;border:0;padding:0;color:#c92a66;font-weight:700;font-size:.9rem}
+#wish #wlist span{display:block;padding:0;white-space:pre-wrap;line-height:1.4}
+#wish #wlist small{display:block;text-align:right;font-size:.7rem;opacity:.55;margin-top:2px}
+#wish #wlist>div:nth-of-type(4n+2) b{color:#7a4fb0}#wish #wlist>div:nth-of-type(4n+2)::before{background:#7a4fb0}
+#wish #wlist>div:nth-of-type(4n+3) b{color:#1f7a5c}#wish #wlist>div:nth-of-type(4n+3)::before{background:#1f7a5c}
+#wish #wlist>div:nth-of-type(4n) b{color:#2f62c4}#wish #wlist>div:nth-of-type(4n)::before{background:#2f62c4}
 </style>
 </body></html>
