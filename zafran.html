@@ -222,6 +222,27 @@ const C={
  whatsapp:"" // host number with country code, digits only
 };
 const $=id=>document.getElementById(id), d=new Date(C.date);
+// Fade in and out, judged by where an element sits in the layout (not where the
+// animation has moved it), with a gap between the in and out points so it can't flicker.
+function steady(fn){
+ if(!steady.list){
+  const list=steady.list=[];let queued=false;
+  const run=()=>{queued=false;
+   const h=innerHeight,atTop=scrollY<4,atEnd=scrollY+h>=document.documentElement.scrollHeight-4,changed=new Map();
+   for(const it of list){
+    const el=it.el;if(!el.offsetHeight)continue;
+    let t=-scrollY;for(let n=el;n;n=n.offsetParent)t+=n.offsetTop;
+    const b=t+el.offsetHeight,edge=it.on?.06:.14;
+    let on=b>h*edge&&t<h*(1-edge);
+    if((atTop||atEnd)&&b>0&&t<h)on=true;
+    if(on!==it.on){it.on=on;if(!changed.has(it.fn))changed.set(it.fn,[]);changed.get(it.fn).push({target:el,isIntersecting:on})}}
+   changed.forEach((entries,f)=>f(entries))};
+  const queue=()=>{if(!queued){queued=true;requestAnimationFrame(run)}};
+  steady.queue=queue;
+  addEventListener("scroll",queue,{passive:true});addEventListener("resize",queue);
+  if(window.ResizeObserver)new ResizeObserver(queue).observe(document.body);
+  else addEventListener("click",()=>setTimeout(queue,800))}
+ return{observe(el){steady.list.push({el,fn,on:false});steady.queue()}}}
 const all=(s,t)=>document.querySelectorAll(s).forEach(e=>e.textContent=t);
 const f=o=>d.toLocaleString("en-US",o);
 all(".names",C.names);all(".where",C.address);all("#by",C.rsvpBy);
@@ -302,11 +323,11 @@ $("rsvp").onsubmit = async (e) => {
 
 // Cards fade in as they scroll into view and fade out as they leave
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");o.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ const io=steady(es=>es.forEach(e=>e.target.classList.toggle("show",e.isIntersecting)));
  document.querySelectorAll("#main section").forEach(s=>{s.classList.add("fade");io.observe(s)})}
 // On these cards the title, pictures, forms and buttons each fade on their own, so the effect is easy to see
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- const io=new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");o.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+ const io=steady(es=>es.forEach(e=>e.target.classList.toggle("show",e.isIntersecting)));
  ["rsvp","wish","mapview","gcal"].forEach(id=>$(id).closest("section").querySelectorAll(":scope>:not(.deco)").forEach(x=>{x.classList.add("piece");io.observe(x)}))}
 if(C.whatsapp)$("rsend").textContent="Send RSVP on WhatsApp";
 // Open and close the RSVP form
@@ -416,7 +437,7 @@ if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce
  requestAnimationFrame(step)}
 // Titles, pictures and cards pop in one after another while scrolling
 if("IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
- const io=new IntersectionObserver((es,o)=>{let i=0;es.forEach(e=>{if(!e.isIntersecting)return;e.target.style.transitionDelay=i++*.12+"s";e.target.classList.add("in");o.unobserve(e.target)})},{threshold:.15});
+ const io=steady(es=>{let i=0;es.forEach(e=>{e.target.style.transitionDelay=e.isIntersecting?i++*.12+"s":"0s";e.target.classList.toggle("in",e.isIntersecting)})});
  document.querySelectorAll("#main section>:not(.deco):not(.piece):not(.heart):not(form)").forEach(x=>{x.classList.add("rise");io.observe(x)})}
 </script><script>
 (()=>{const box=document.querySelector(".bd"),env=box.querySelector(".bd-env"),close=box.querySelector(".bd-close");let timer;
