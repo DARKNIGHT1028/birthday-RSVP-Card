@@ -55,16 +55,25 @@ RSVPs and birthday wishes are stored in **separate tabs** in the connected Googl
 
 A birthday wish is routed to the **Wishes** tab, while an attendance response is routed to the **RSVP** tab.
 
+## Google Apps Script Web App connection
+
+The admin dashboard (`admin.html`) is configured to use this Web App endpoint:
+
+```text
+https://script.google.com/macros/s/AKfycbxSZFBMNBBwbVdcLJ6Lm1bIYLAN9RcRRVSx9OnNxeBIGpJNK4w-fYwQCFNKGvOwOUvfHg/exec
+```
+
+The dashboard sends its admin login, guest-list, deletion, and wishes requests to this endpoint. Keep the endpoint in sync if you create a new Apps Script deployment URL.
+
 ## Apps Script setup and deployment
 
 1. Open the Google Apps Script project connected to the spreadsheet.
 2. Save the latest script containing the RSVP and birthday-wishes handlers.
 3. Run `setupSheets()` once if the script uses it to create or initialize the `RSVP` and `Wishes` tabs.
 4. Open **Deploy → Manage deployments**.
-5. Edit the Web App deployment, select **New version**, and deploy it.
-6. Confirm the invitation page is configured with the correct Apps Script Web App URL.
-7. Test one RSVP and one birthday wish, then confirm each appears in its correct tab.
-8. Open the admin dashboard and verify that the records load.
+5. If you change the deployment, select **New version**, deploy it, and update the endpoint in `admin.html` and this README.
+6. Test one RSVP and one birthday wish, then confirm each appears in its correct tab.
+7. Open the admin dashboard and verify that login and records load.
 
 ## Project files
 
