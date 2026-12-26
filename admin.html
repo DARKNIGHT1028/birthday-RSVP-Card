@@ -168,11 +168,24 @@ th{background:#cddcf8;color:var(--navy);text-transform:none;letter-spacing:0;fon
 @media(max-width:760px){.balloons{right:14px;top:16px;gap:8px;transform:scale(.6);transform-origin:top right}}
 @media(max-width:600px){.wrap{border:0}.wrap tbody tr{border:2px solid #cddcf8;border-left:7px solid #f28b82}
  .wrap tbody tr:nth-child(4n+2){border-left-color:#f7c548}.wrap tbody tr:nth-child(4n+3){border-left-color:#6fbfa8}.wrap tbody tr:nth-child(4n){border-left-color:#7f93d6}}
+
+/* icons, list switch and grid table */
+.ic{width:1.1em;height:1.1em;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stat-icon .ic{width:20px;height:20px}
+.tabs{display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto;padding:5px;background:#fff;border:3px solid #cddcf8;border-radius:999px}
+.tabs button{background:transparent;color:var(--navy);min-width:150px}
+.tabs button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.tabs b{display:inline-block;min-width:22px;margin-left:4px;padding:0 6px;border-radius:99px;background:#f4ce79;color:var(--ink);font-size:12px}
+input[type=checkbox]{min-height:0;height:17px;padding:0}
+th,td{border:1px solid #cddcf8}
+th{padding:11px 12px}
+tbody tr:nth-child(even){background:#f5f8ff}
+@media(max-width:600px){.tabs{width:100%}.tabs button{flex:1;min-width:0;padding:10px 8px}.wrap tbody td{border-width:0 0 1px}}
 </style>
 </head><body>
 <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section id="login">
-<h1>🎂 Admin login</h1>
+<h1><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-8h14v8M5 16q2.3 2 4.7 0t4.6 0 4.7 0M12 13V8M12 5.5v-1"/></svg> Admin login</h1>
 <p>Enter the admin password to see the guest list.</p>
 <div class="bar"><input type="password" id="key" placeholder="Admin password" aria-label="Admin password"><button id="load">Log in</button></div>
 <p id="err" role="alert"></p>
@@ -182,7 +195,7 @@ th{background:#cddcf8;color:var(--navy);text-transform:none;letter-spacing:0;fon
   <div class="balloons" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="hero-copy">
    <div class="eyebrow">A little celebration, a big milestone</div>
-   <h1>🎈 Zafran is turning 1!</h1>
+   <h1><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16c-3.5 0-6-3.3-6-7a6 6 0 0 1 12 0c0 3.7-2.5 7-6 7zm0 0-1 2h2zm0 2q-2 2 0 4"/></svg> Zafran is turning 1!</h1>
    <p>Birthday party guestbook &amp; RSVP dashboard</p>
   </div>
   <div class="hero-actions">
@@ -193,18 +206,23 @@ th{background:#cddcf8;color:var(--navy);text-transform:none;letter-spacing:0;fon
  <p id="msg" role="status"></p>
 
  <section class="stats" aria-label="Guest statistics">
-  <article class="stat"><div class="stat-top">Total replies <span class="stat-icon">📋</span></div><strong id="stat-total">0</strong></article>
-  <article class="stat"><div class="stat-top">Coming <span class="stat-icon">🎉</span></div><strong id="stat-yes">0</strong></article>
-  <article class="stat"><div class="stat-top">Not coming <span class="stat-icon">💌</span></div><strong id="stat-no">0</strong></article>
-  <article class="stat"><div class="stat-top">Expected pax <span class="stat-icon">👨‍👩‍👧</span></div><strong id="stat-pax">0</strong></article>
+  <article class="stat"><div class="stat-top">Total replies <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6v17h12V4h-3M9 3h6v3H9zM9 11h6M9 15h6"/></svg></span></div><strong id="stat-total">0</strong></article>
+  <article class="stat"><div class="stat-top">Coming <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span></div><strong id="stat-yes">0</strong></article>
+  <article class="stat"><div class="stat-top">Not coming <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span></div><strong id="stat-no">0</strong></article>
+  <article class="stat"><div class="stat-top">Expected pax <span class="stat-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5"/></svg></span></div><strong id="stat-pax">0</strong></article>
  </section>
 
- <section>
+ <div class="tabs" role="group" aria-label="Choose a list">
+  <button type="button" data-tab="guests" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5"/></svg> Guests <b id="gcount">0</b></button>
+  <button type="button" data-tab="wishes" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20z"/></svg> Wishes <b id="wcount">0</b></button>
+ </div>
+
+ <section id="guests">
   <div class="section-head">
-   <div><h2>👥 Guest list</h2><p>Manage RSVPs and keep track of your invited guests.</p></div>
+   <div><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5"/></svg> Guest list</h2><p>Manage RSVPs and keep track of your invited guests.</p></div>
    <div class="toolbar">
-    <button id="csv" class="quiet" disabled>↓ Download CSV</button>
-    <button id="pdf" class="quiet" disabled>↓ Download PDF</button>
+    <button id="csv" class="quiet" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg> Download CSV</button>
+    <button id="pdf" class="quiet" disabled><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg> Download PDF</button>
     <button id="bulk" class="danger" disabled>Delete selected</button>
    </div>
   </div>
@@ -216,9 +234,9 @@ th{background:#cddcf8;color:var(--navy);text-transform:none;letter-spacing:0;fon
   </div>
  </section>
 
- <section>
+ <section id="wishes" hidden>
   <div class="section-head">
-   <div><h2>💌 Birthday wishes</h2><p>Lovely messages sent by family and friends.</p></div>
+   <div><h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S3.5 15 3.5 8.8A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.5 2.5C20.5 15 12 20 12 20z"/></svg> Birthday wishes</h2><p>Lovely messages sent by family and friends.</p></div>
    <div class="toolbar"><button id="wbulk" class="danger" disabled>Delete selected wishes</button></div>
   </div>
   <p id="wmsg" role="status"></p>
@@ -229,7 +247,7 @@ th{background:#cddcf8;color:var(--navy);text-transform:none;letter-spacing:0;fon
    </table>
   </div>
  </section>
- <p class="footer-note">Made with love for Zafran’s first birthday 🎂</p>
+ <p class="footer-note">Made with love for Zafran’s first birthday <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-8h14v8M5 16q2.3 2 4.7 0t4.6 0 4.7 0M12 13V8M12 5.5v-1"/></svg></p>
 </main>
 <script>
 const URL_="https://script.google.com/macros/s/AKfycbxSZFBMNBBwbVdcLJ6Lm1bIYLAN9RcRRVSx9OnNxeBIGpJNK4w-fYwQCFNKGvOwOUvfHg/exec",HEAD=["No.","Name","Reply","Pax","Phone","Sent"],$=id=>document.getElementById(id);
@@ -356,4 +374,14 @@ $("pdf").onclick=()=>{
  if(!window.jspdf){$("msg").textContent="The PDF tool didn’t load. Check your internet and reload.";return}
  const d=new jspdf.jsPDF();d.text("Zafran is turning 1 - Guest list",14,16);d.setFontSize(11);d.text(summary,14,24);
  d.autoTable({head:[HEAD],body:data,startY:30});d.save("zafran-guests.pdf")};
-</script></body></html>
+</script><script>
+// switch between the guest list and the wishes
+(()=>{
+ const tabs=[...document.querySelectorAll(".tabs button")];
+ tabs.forEach(t=>t.onclick=()=>tabs.forEach(x=>{const on=x===t;x.setAttribute("aria-pressed",on);document.getElementById(x.dataset.tab).hidden=!on}));
+ [["rows",".pick","gcount"],["wrows",".wpick","wcount"]].forEach(([body,box,out])=>{
+  const b=document.getElementById(body);
+  new MutationObserver(()=>document.getElementById(out).textContent=b.querySelectorAll(box).length).observe(b,{childList:true})});
+})();
+</script>
+</body></html>
