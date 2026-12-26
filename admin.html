@@ -372,8 +372,39 @@ $("csv").onclick=()=>{
  a.download="zafran-guests.csv";a.click()};
 $("pdf").onclick=()=>{
  if(!window.jspdf){$("msg").textContent="The PDF tool didn’t load. Check your internet and reload.";return}
- const d=new jspdf.jsPDF();d.text("Zafran is turning 1 - Guest list",14,16);d.setFontSize(11);d.text(summary,14,24);
- d.autoTable({head:[HEAD],body:data,startY:30});d.save("zafran-guests.pdf")};
+ const d=new jspdf.jsPDF(),W=210,H=297,navy=[52,70,111],flags=[[242,139,130],[247,197,72],[111,191,168],[127,147,214]];
+ const yes=data.filter(r=>r[2].startsWith("Yes")),pax=yes.reduce((t,r)=>t+(Number(r[3])||1),0);
+ const when=v=>{const t=new Date(v);return isNaN(t)?v:t.toLocaleString("en-GB",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit",hour12:true})};
+ const bunting=()=>{d.setDrawColor(...navy);d.setLineWidth(.6);d.line(0,4,W,4);
+  for(let i=0;i<21;i++){d.setFillColor(...flags[i%4]);d.triangle(i*10,4,i*10+10,4,i*10+5,13,"F")}};
+ bunting();
+ d.setTextColor(...navy);d.setFont("helvetica","bold");d.setFontSize(24);d.text("Zafran is turning 1!",W/2,27,{align:"center"});
+ d.setFont("helvetica","normal");d.setFontSize(12);d.text("Birthday party guest list",W/2,34,{align:"center"});
+ [["Replies",data.length],["Coming",yes.length],["Not coming",data.length-yes.length],["Total pax",pax]].forEach(([label,n],i)=>{
+  const x=14+i*46.3;
+  d.setFillColor(...flags[[3,2,0,1][i]]);d.roundedRect(x,40,43,23,3,3,"F");
+  d.setFillColor(255,255,255);d.roundedRect(x+1,41,41,19,2.5,2.5,"F");
+  d.setFont("helvetica","bold");d.setFontSize(16);d.text(String(n),x+21.5,49,{align:"center"});
+  d.setFont("helvetica","normal");d.setFontSize(9);d.text(label,x+21.5,56,{align:"center"})});
+ // the Phone column is left out when nobody has a number
+ const phone=data.some(r=>r[4]),cols=phone?[0,1,2,3,4,5]:[0,1,2,3,5];
+ d.autoTable({
+  head:[cols.map(c=>HEAD[c])],
+  body:data.map(r=>cols.map(c=>c===5?when(r[c]):r[c])),
+  startY:69,margin:{top:20,bottom:20,left:14,right:14},theme:"grid",
+  styles:{fontSize:10,cellPadding:3,textColor:navy,lineColor:[184,200,235],lineWidth:.3,valign:"middle"},
+  headStyles:{fillColor:[74,90,160],textColor:255,fontStyle:"bold"},
+  alternateRowStyles:{fillColor:[244,247,255]},
+  columnStyles:{0:{cellWidth:13,halign:"center"},[cols.indexOf(3)]:{cellWidth:13,halign:"center"}},
+  didParseCell:h=>{if(h.section==="body"&&cols[h.column.index]===2){
+   const coming=String(h.cell.raw).startsWith("Yes");
+   h.cell.styles.fillColor=coming?[222,243,233]:[255,232,231];h.cell.styles.textColor=coming?[30,96,73]:[140,36,53]}},
+  didDrawPage:h=>{if(h.pageNumber>1)bunting()}
+ });
+ const pages=d.getNumberOfPages();
+ for(let p=1;p<=pages;p++){d.setPage(p);d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(120,130,155);
+  d.text("Made with love for Zafran’s first birthday",14,H-9);d.text(`Page ${p} of ${pages}`,W-14,H-9,{align:"right"})}
+ d.save("zafran-guests.pdf")};
 </script><script>
 // switch between the guest list and the wishes
 (()=>{
