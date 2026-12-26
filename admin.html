@@ -272,7 +272,7 @@ function show(guests){
   tr.insertCell().append(box);
   r.forEach((v,c)=>{
    const td=tr.insertCell();
-   if(c!==2){td.textContent=v;return}
+   if(c!==2){td.textContent=c===5&&!isNaN(new Date(v))?new Date(v).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit",hour12:true}):v;return}
    const tag=document.createElement("span");tag.className=v.startsWith("Yes")?"tag yes":"tag";tag.textContent=v;td.append(tag)});
   const del=document.createElement("button");del.className="del danger small";del.textContent="Delete";del.setAttribute("aria-label","Delete "+r[1]);del.onclick=()=>remove([r]);
   const actionCell=tr.insertCell();actionCell.dataset.label="Action";actionCell.append(del)});
@@ -296,7 +296,7 @@ async function remove(list){
   // small batches keep the web address short enough for Apps Script
   for(let i=0;i<list.length;i+=5){
    const j=await api({admin:1,key,action:"delete",rows:JSON.stringify(list.slice(i,i+5).map(r=>[r[1],r[2],r[4],r[5]]))});
-   if(typeof j.deleted!=="number"){problem=j.error||"Delete isn’t set up in your Apps Script yet.";break}
+   if(typeof j.deleted!=="number"){problem=j.error||"Your live Apps Script is an old version. Redeploy the latest Code.gs.";break}
    done+=j.deleted}
  }catch(e){problem="Connection problem."}
  try{const j=await api({admin:1,key});if(!Array.isArray(j.guests))throw 0;show(j.guests)}
@@ -342,7 +342,7 @@ async function removeWishes(list){
   for(let i=0;i<list.length;i+=5){
    const rows=list.slice(i,i+5).map(w=>[String(w.timestamp),String(w.name)]);
    const j=await api({admin:1,key,action:"deleteWish",rows:JSON.stringify(rows)});
-   if(typeof j.deleted!=="number"){problem=j.error||"Wish delete isn’t set up in your Apps Script yet.";break}
+   if(typeof j.deleted!=="number"){problem=j.error||"Your live Apps Script is an old version. Redeploy the latest Code.gs.";break}
    done+=j.deleted}
  }catch(e){problem="Connection problem."}
  await loadWishes();
