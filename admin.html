@@ -36,6 +36,9 @@ input:focus-visible,button:focus-visible{outline:3px solid #efbd68;outline-offse
 #login p{color:var(--muted)}
 #login .bar{display:grid;grid-template-columns:1fr;gap:10px}
 #login input,#login button{width:100%}
+#login .password-wrap{display:flex;gap:8px;align-items:stretch}
+#login .password-wrap input{flex:1;min-width:0}
+#login .password-wrap button{width:auto;min-width:76px;white-space:nowrap}
 #err{min-height:24px;color:#b44456;font-weight:800}
 #dash{width:min(1180px,calc(100% - 36px));margin:0 auto;padding:34px 0 60px}
 .hero{position:relative;overflow:hidden;padding:30px 32px;border-radius:24px;
@@ -187,7 +190,7 @@ tbody tr:nth-child(even){background:#f5f8ff}
 <section id="login">
 <h1><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M5 21v-8h14v8M5 16q2.3 2 4.7 0t4.6 0 4.7 0M12 13V8M12 5.5v-1"/></svg> Admin login</h1>
 <p>Enter the admin password to see the guest list.</p>
-<div class="bar"><input type="password" id="key" placeholder="Admin password" aria-label="Admin password"><button id="load">Log in</button></div>
+<div class="bar"><div class="password-wrap"><input type="password" id="key" placeholder="Admin password" aria-label="Admin password" autocomplete="current-password"><button type="button" class="quiet" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button></div><button id="load">Log in</button></div>
 <p id="err" role="alert"></p>
 </section>
 <main id="dash" hidden>
@@ -363,6 +366,7 @@ $("load").onclick=async()=>{
  }catch(e){$("err").textContent="Couldn’t log in. Check the password and your connection."}
  $("load").disabled=false};
 $("out").onclick=()=>location.reload();
+$("togglePassword").onclick=()=>{const field=$("key");const visible=field.type==="password";field.type=visible?"text":"password";$("togglePassword").textContent=visible?"Hide":"Show";$("togglePassword").setAttribute("aria-label",visible?"Hide password":"Show password");$("togglePassword").setAttribute("aria-pressed",String(visible));};
 $("key").onkeydown=e=>{if(e.key==="Enter")$("load").click()};
 // stop spreadsheet apps running a guest's text as a formula
 const cell=v=>'"'+(/^[=@\t\r]|^[+-](?![\d ]+$)/.test(v)?"'":"")+v.replace(/"/g,'""')+'"';
