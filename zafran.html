@@ -352,11 +352,13 @@ $("wish").onsubmit=async e=>{
 function fitWishes(){
  const b=$("wlist"),c=b.querySelectorAll("div");b.style.maxHeight="";
  if(c.length>5)b.style.maxHeight=c[4].offsetTop+c[4].offsetHeight-c[0].offsetTop+"px"}
-function addWish(name,text){
+function addWish(name,text,when=Date.now()){
  const b=$("wlist"),c=document.createElement("div"),n=document.createElement("b");
- b.querySelector(".none")?.remove();n.textContent=name;const m=document.createElement("span");m.textContent=text;c.append(n,m);b.prepend(c);fitWishes()}
+ b.querySelector(".none")?.remove();n.textContent=name;const m=document.createElement("span");m.textContent=text;c.append(n,m);
+ c.dataset.i=([...String(name).trim()][0]||"♥").toUpperCase();
+ const t=new Date(when);if(!isNaN(t)){const q=document.createElement("small");q.textContent=t.getDate()+"/"+(t.getMonth()+1)+"/"+t.getFullYear();c.append(q)}b.prepend(c);fitWishes()}
 // Needs doGet in the Google Apps Script; rows arrive oldest first
-fetch(GOOGLE_SCRIPT_URL+"?wishes=1").then(r=>r.json()).then(j=>(j.wishes||[]).forEach(w=>addWish(w.name,w.wish))).catch(()=>{});
+fetch(GOOGLE_SCRIPT_URL+"?wishes=1").then(r=>r.json()).then(j=>(j.wishes||[]).forEach(w=>addWish(w.name,w.wish,w.timestamp))).catch(()=>{});
 // Open and close the wishes form
 function toggleWish(open){
  $("wish").hidden=!open;if(open)fitWishes();$("openWish").hidden=open;$("openWish").setAttribute("aria-expanded",open);
@@ -522,4 +524,17 @@ btn.onclick=()=>{bm=!bm;try{localStorage.setItem("lang",bm?"bm":"en")}catch(e){}
 apply();
 })();
 </script>
+<style>
+/* wishes shown as a comment chat */
+#wish #whead{display:none}
+#wish #wlist{background:#eef2ff;border:2px solid #dbe3f5;border-radius:20px;padding:14px 12px 2px}
+#wish #wlist>div{display:block;position:relative;background:none;border:0;border-radius:0;margin:0;padding:0 0 12px 50px}
+#wish #wlist>div::before{content:attr(data-i);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#f28b82;color:#fff;font-size:1.15rem;border:2px solid #fff;box-shadow:0 3px 8px #6478be33}
+#wish #wlist>div:nth-of-type(4n+2)::before{background:#9a72c4}
+#wish #wlist>div:nth-of-type(4n+3)::before{background:#4fa58a}
+#wish #wlist>div:nth-of-type(4n)::before{background:#5b83d6}
+#wish #wlist b{display:block;width:fit-content;max-width:100%;border:0;padding:9px 14px 0;background:#fff;border-radius:4px 18px 0 0;color:#c92a66;font-weight:700}
+#wish #wlist span{display:block;width:fit-content;max-width:100%;min-width:9em;padding:2px 14px 10px;background:#fff;border-radius:0 18px 18px 18px;box-shadow:0 4px 10px #6478be1f;white-space:pre-wrap}
+#wish #wlist small{display:block;padding:3px 6px 0;font-size:.75rem;opacity:.65}
+</style>
 </body></html>
