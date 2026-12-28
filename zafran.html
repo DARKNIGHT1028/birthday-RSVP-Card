@@ -408,7 +408,17 @@ function setMusic(on){
  if(!audio){
   audio=new Audio(MUSIC_URL);
   audio.loop=true;
-  audio.preload="none";
+  audio.preload="auto";
+  audio.volume=1;
+  audio.muted=false;
+  audio.playsInline=true;
+  audio.addEventListener("error",()=>{
+   playing=false;
+   button.setAttribute("aria-pressed","false");
+   button.setAttribute("aria-label","Play music");
+   button.title="Audio could not load. Check your internet connection and try again.";
+   console.warn("KIBOOMERS Happy Birthday MP3 failed to load:",audio.error);
+  });
  }
  if(on){
   playing=true;
@@ -418,6 +428,7 @@ function setMusic(on){
    playing=false;
    button.setAttribute("aria-pressed","false");
    button.setAttribute("aria-label","Play music");
+   button.title="Tap to try again. If audio still does not play, check your device volume and browser permissions.";
    console.warn("KIBOOMERS Happy Birthday audio could not start:",error);
   });
  }else{
