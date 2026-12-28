@@ -400,39 +400,34 @@ $("gcal").href="https://calendar.google.com/calendar/render?"+new URLSearchParam
 const esc=s=>s.replace(/[\\;,]/g,"\\$&");
 const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Birthday invitation//EN","BEGIN:VEVENT","UID:"+start+"-birthday","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d{3}/g,""),"DTSTART:"+start,"DTEND:"+end,"SUMMARY:"+esc(title),"LOCATION:"+esc(C.address),"END:VEVENT","END:VCALENDAR"].join("\r\n");
 $("ical").href=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
-// Background music: a gentle music-box version of "Happy Birthday".
-const MUSIC_URL="";
-let playing=false,audio,ac,out,timer,step=0;
-// Notes are semitones above C5; each note is [pitch, beats]. null is a short rest.
-const TUNE=[
- [-5,.75],[-5,.25],[-3,1],[-5,1],[0,1],[-1,2],
- [null,.25],[-5,.75],[-5,.25],[-3,1],[-5,1],[2,1],[0,2],
- [null,.25],[-5,.75],[-5,.25],[7,1],[4,1],[0,1],[-1,1],[-3,2],
- [null,.25],[5,.75],[5,.25],[4,1],[0,1],[2,1],[0,2],
- [null,1]
-];
-const BEAT=430;
-function note(){
- const [n,beats]=TUNE[step++%TUNE.length];
- if(n!==null){
-  const duration=beats*BEAT/1000;
-  [[1,.16],[2,.04]].forEach(([m,v])=>{
-   const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
-   o.frequency.value=523.25*Math.pow(2,n/12)*m;
-   g.gain.setValueAtTime(v,t);
-   g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.16,Math.min(1.4,duration*.9)));
-   o.connect(g).connect(out);o.start(t);o.stop(t+Math.max(.19,Math.min(1.43,duration*.9+.03)));
-  });
- }
- timer=setTimeout(note,beats*BEAT);
-}
+// Background music: play the Happy Birthday MP3 stored in this GitHub repository.
+const MUSIC_URL="https://raw.githubusercontent.com/DARKNIGHT1028/birthday-RSVP-Card/main/Happy%20Birthday%20To%20You%20-%20THE%20KIBOOMERS%20Birthday%20Party%20Song%20for%20Kids.mp3";
+let playing=false,audio;
 function setMusic(on){
- playing=on;$("music").setAttribute("aria-pressed",on);$("music").setAttribute("aria-label",on?"Pause music":"Play music");
- if(MUSIC_URL){audio=audio||Object.assign(new Audio(MUSIC_URL),{loop:true});on?audio.play().catch(()=>setMusic(false)):audio.pause();return}
- clearTimeout(timer);
- if(!on){ac&&ac.suspend();return}
- if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.connect(ac.destination)}
- ac.resume();note()}
+ const button=$("music");
+ if(!audio){
+  audio=new Audio(MUSIC_URL);
+  audio.loop=true;
+  audio.preload="none";
+ }
+ if(on){
+  audio.play().then(()=>{
+   playing=true;
+   button.setAttribute("aria-pressed","true");
+   button.setAttribute("aria-label","Pause music");
+  }).catch(error=>{
+   playing=false;
+   button.setAttribute("aria-pressed","false");
+   button.setAttribute("aria-label","Play music");
+   console.warn("Happy Birthday audio could not start:",error);
+  });
+ }else{
+  audio.pause();
+  playing=false;
+  button.setAttribute("aria-pressed","false");
+  button.setAttribute("aria-label","Play music");
+ }
+}
 $("music").onclick=()=>setMusic(!playing);
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&playing)setMusic(false)});
 // Auto-scroll: glide to the next card, stop so it can be seen and animated, then move on
